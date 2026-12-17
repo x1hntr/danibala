@@ -1,0 +1,4 @@
+Pon aquí las fotos (.jpg, .png o .webp) y escribe su ruta en mensajes.js, por ejemplo:
+"foto": "fotos/maria.jpg"
+Respeta mayúsculas y minúsculas del nombre. Conviene reducirlas a unos 1200 px de ancho.
+Las fotos HEIC de iPhone hay que convertirlas a JPG.

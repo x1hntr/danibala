@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenemos algo para ti</title>
+<meta name="claude:search" content="Tarjeta digital interactiva de buenos deseos de un equipo de trabajo. Se abre una sorpresa, se ve un amanecer animado y se leen los mensajes de los compañeros en un muro de tarjetas.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<canvas id="particulas" aria-hidden="true"></canvas>
+
+<section id="bienvenida" aria-labelledby="titulo-bienvenida">
+  <div class="horizonte" aria-hidden="true"><i class="astro"></i><i class="loma l1"></i><i class="loma l2"></i></div>
+  <div class="saludo">
+    <h1 id="titulo-bienvenida">¡Dani, tenemos algo para ti!</h1>
+    <button type="button" id="abrir" class="boton">Abrir tu sorpresa</button>
+  </div>
+</section>
+
+<main id="contenido" hidden>
+  <section class="principal" aria-labelledby="titulo-principal">
+    <svg class="brote" viewBox="0 0 320 300" role="img" aria-labelledby="desc-brote">
+      <title id="desc-brote">Un brote que crece frente a un sol que amanece</title>
+      <defs>
+        <radialGradient id="g-sol"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffc24d"/></radialGradient>
+        <linearGradient id="g-hoja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd1a8"/><stop offset="1" stop-color="#1f7a66"/></linearGradient>
+      </defs>
+      <g class="sol">
+        <g class="rayos" stroke="#ffc24d" stroke-width="4" stroke-linecap="round">
+          <path d="M160 22v20M82 50l12 16M238 50l-12 16M40 120l19 6M280 120l-19 6M36 196h20M284 196h-20"/>
+        </g>
+        <circle cx="160" cy="155" r="88" fill="url(#g-sol)"/>
+      </g>
+      <path d="M20 250C80 205 240 205 300 250Z" fill="#1f4a5c"/>
+      <path class="tallo" pathLength="1" d="M160 232C158 200 166 175 160 132" fill="none" stroke="#1f7a66" stroke-width="8" stroke-linecap="round"/>
+      <path class="hoja izq" d="M160 184C122 190 95 169 90 134C126 130 154 150 160 184Z" fill="url(#g-hoja)"/>
+      <path class="hoja der" d="M161 158C163 118 191 96 232 96C231 137 201 161 161 158Z" fill="url(#g-hoja)"/>
+      <path class="hoja punta" d="M160 134C143 116 145 96 160 80C175 96 177 116 160 134Z" fill="url(#g-hoja)"/>
+    </svg>
+    <h2 id="titulo-principal" tabindex="-1">Más allá del trabajo, somos un equipo</h2>
+    <p id="mensaje-principal" class="progresivo">Dani, queremos que sepas que estamos pensando en ti y deseamos de corazón que tengas una pronta recuperación. ¡Te esperamos con mucha energía y una gran sonrisa!</p>
+    <a href="#muro" class="boton suave">Leer los mensajes</a>
+  </section>
+
+  <section class="muro" id="muro" aria-labelledby="titulo-muro">
+    <h2 id="titulo-muro">Palabras de tu equipo</h2>
+    <p class="guia">Toca una tarjeta para leerla con calma.</p>
+    <ul id="tarjetas"></ul>
+  </section>
+
+  <section class="final" aria-labelledby="titulo-final">
+    <div class="cierre">
+      <h2 id="titulo-final">¡Recupérate pronto!<br>Aquí tienes un equipo que te espera.</h2>
+      <p>Con cariño, tus compañeros de trabajo.</p>
+      <div class="acciones">
+        <button type="button" id="abrazo" class="boton">Recibir un abrazo</button>
+        <button type="button" id="repetir" class="enlace">Volver al inicio</button>
+      </div>
+      <p id="aviso" role="status"></p>
+    </div>
+    <div class="horizonte" aria-hidden="true"><i class="astro"></i><i class="loma l1"></i><i class="loma l2"></i></div>
+  </section>
+</main>
+
+<dialog id="lectura" aria-labelledby="lectura-nombre">
+  <div id="lectura-foto"></div>
+  <div class="icono" id="lectura-icono"></div>
+  <p id="lectura-mensaje"></p>
+  <h3 id="lectura-nombre"></h3>
+  <div class="controles">
+    <button type="button" id="anterior">Anterior</button>
+    <button type="button" id="cerrar">Cerrar</button>
+    <button type="button" id="siguiente">Siguiente</button>
+  </div>
+</dialog>
+
+<noscript><p class="sin-js">Activa JavaScript para abrir tu sorpresa.</p></noscript>
+<script src="mensajes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
